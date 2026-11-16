@@ -30,3 +30,15 @@ Upgrading from an older version? You can see the upgrade guide from v29 to v30 [
 With `--coverage`, Jest builds the coverage map before it calls any reporter's `onRunComplete`. A custom reporter can read `results.coverageMap` there, whatever its position in `reporters`. Since Jest 28 the map was `undefined` for reporters listed before the built-in coverage reporter, which was every custom reporter.
 
 Coverage for untested files is collected in that step, so `onRunComplete` of every reporter now starts after it.
+
+## Module & Runtime Changes
+
+### JSON imports need an import attribute
+
+Under native ESM, importing JSON without an import attribute throws `ERR_IMPORT_ATTRIBUTE_MISSING`, as it does in Node. Jest 30 printed a warning.
+
+```js
+import config from './config.json' with {type: 'json'};
+
+const {default: data} = await import('./data.json', {with: {type: 'json'}});
+```
