@@ -12,6 +12,8 @@
 - `[jest-core, jest-reporters]` [**BREAKING**] Make the completed `coverageMap` available before calling reporters' `onRunComplete`, without changing reporter output order ([#16431](https://github.com/jestjs/jest/pull/16431))
 - `[jest-environment-node, jest-util]` [**BREAKING**] `testEnvironmentOptions.globalsCleanup` defaults to `'on'` ([#16633](https://github.com/jestjs/jest/pull/16633))
 - `[jest-runtime]` [**BREAKING**] Importing JSON without `with {type: 'json'}` throws `ERR_IMPORT_ATTRIBUTE_MISSING`, as it does in Node ([#16631](https://github.com/jestjs/jest/pull/16631))
+- `[jest-snapshot]` [**BREAKING**] `toMatchSnapshot` and `toThrowErrorMatchingSnapshot` throw when the hint is not a string
+- `[jest-snapshot]` [**BREAKING**] `SnapshotState#clear` requires the test identity
 
 ### Fixes
 
